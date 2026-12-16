@@ -13,6 +13,16 @@ O mesmo slide antes e depois, renderizado e medido com as ferramentas deste repo
 
 ![Slide reprovado por fonte pequena, contraste baixo e palavra órfã, ao lado da versão corrigida e aprovada](docs/demo.png)
 
+## Feito com um comando
+
+```
+/kern carrossel de 5 slides pro Instagram de uma padaria fictícia, sobre por que o pão de fermentação natural leva 24 horas
+```
+
+![Carrossel de cinco slides de uma padaria fictícia, mostrando as 24 horas de um pão com uma barra de progresso ao longo dos slides](docs/carousel.png)
+
+*Resultado sem edição de uma execução real. Identidade, texto e diagramação são do plugin; o aprovador reprovou duas vezes antes de passar. Levou uns 23 minutos e cerca de 1 milhão de tokens nos subagentes, então leve em conta o limite do seu plano em peças de várias páginas.*
+
 ## O que ele faz
 
 - **Diretor de criação.** Um comando só, `/kern`, para site, landing page, carrossel, story, material impresso, referência e revisão.

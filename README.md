@@ -10,6 +10,16 @@ Language models are good at producing a layout and bad at noticing that the capt
 
 *Both slides were rendered and measured with the tools in this repository.*
 
+## Made with one command
+
+```
+/kern 5-slide Instagram carousel for a fictional bakery, on why sourdough takes 24 hours
+```
+
+![Five-slide carousel for a fictional bakery, showing the 24 hours of a sourdough loaf with a progress bar across the slides](docs/carousel.png)
+
+*Unedited output of a real run (the prompt was in Portuguese). Identity, copy and layout were made by the plugin; the approver rejected it twice before passing it. It took about 23 minutes and about 1M tokens in subagents, so keep your plan's limits in mind for multi-slide pieces.*
+
 ## What it does
 
 - **Creative director.** One command, `/kern`, for websites, landing pages, carousels, stories, print material, reference studies and design critique.
