@@ -48,7 +48,7 @@ Leia o pedido (`$ARGUMENTS` e a conversa) e escolha **uma** rota:
 | **G. Alinhar e espaçar UI existente** | "está desalinhado", "arruma o espaçamento", "desslopar" | Seção 2 de `LIB/design-systems/PRINCIPIOS.md` e `LIB/knowledge/unslop/SKILL.md`. Se o pedido é só alinhamento, não mude a estética. |
 | **H. Posts e peças para redes** | Instagram, story, capa de reels, anúncio | Skill `kerningkey:social`. |
 | **I. Material gráfico e impresso** | panfleto, cartaz, cartão, folder, banner, PDF para gráfica | Skill `kerningkey:material`. |
-| **J. Carrosséis e peças de várias páginas** | carrossel, série de stories, apresentação, catálogo, leva de peças | **Leia e siga `LIB/workflows/carrossel-orquestrado.md`**: você orquestra e abre `kerningkey:peca-criador` → `kerningkey:peca-aprovador` → se reprovar, `kerningkey:peca-revisor` → aprovador. Vale acima das rotas C, H e I para essas peças. |
+| **J. Carrosséis e peças de várias páginas** | carrossel, série de stories, apresentação, catálogo, leva de peças | **Leia e siga `LIB/workflows/carrossel-orquestrado.md`**: você orquestra e abre `kerningkey:peca-criador` → `kerningkey:peca-aprovador` → se reprovar, `kerningkey:peca-revisor` → aprovador. Vale acima das rotas C, H e I para essas peças. Se você **já é** o subagente `peca-criador` ou `peca-revisor`, ignore esta rota e produza. |
 
 Pedido que mistura rotas: execute na ordem natural e diga qual está fazendo.
 
