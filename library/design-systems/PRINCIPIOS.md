@@ -13,7 +13,7 @@ Origem: lições de aprovação e reprovação em projetos reais, taste-skill, u
 4. **Com referência, comparar lado a lado** a referência e a entrega, listar defeitos e corrigir antes de apresentar. Fidelidade ao modelo vale mais que "bonito"; adaptar só depois de chegar perto.
 5. **Revisão crítica** com defeitos listados, em 1440 e 390, todas as telas ou slides.
 6. **Copy dada = copy usada.** Se o usuário colou o texto, a peça usa exatamente esse texto. Nomes, descritores e promessas são do dono da marca: propor, não impor.
-7. **Publicar e verificar** quando o trabalho for de publicar: conferir no ar; não devolver o deploy ao usuário. Exceção: árvore git suja ou produção sensível, confirmar antes.
+7. **Publicar só com pedido.** Publicar é ação externa. Quando a pessoa pedir, conferir o resultado no ar antes de dizer que terminou.
 8. **Sem economia de tokens** em trabalho de design, salvo pedido explícito (ver a skill `kern`).
 
 ## 2. Layout e ritmo (camada universal do unslop)
@@ -53,7 +53,7 @@ Título **centralizado** com várias quebras: começa estreito, alarga no meio e
 - No máximo **um** momento de movimento de destaque por página, nunca decorativo.
 - Carrosséis e faixas: movimento contínuo e lento, em loop, pausa no hover ou arrasto.
 - Sempre respeitar `prefers-reduced-motion`; hover e foco visíveis; sem `transition: all`, sem animar largura, altura, top ou left.
-- Efeito classificado e dentro do orçamento (`../performance/animation-budget.md`).
+- Efeito classificado e dentro do orçamento (`../implementation-guides/performance/animation-budget.md`).
 
 ## 5. Copy e conteúdo
 - Sem exclamação, sem saudação como título, sem palavras de hype, sem afirmação não verificável (só com confirmação do dono).
