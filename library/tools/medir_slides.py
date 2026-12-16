@@ -123,7 +123,7 @@ def main():
     src = os.path.abspath(a.html)
     base = "file://" + os.path.dirname(src) + "/"
     texto = open(src, encoding="utf-8").read()
-    n = len([1 for m in re.finditer(r'<[a-zA-Z][^>]*?\sclass="([^"]*)"', texto) if a.cls in m.group(1).split()])
+    n = len([1 for m in re.finditer(r'''<[a-zA-Z][^>]*?\sclass=(?:"([^"]*)"|'([^']*)')''', texto) if a.cls in (m.group(1) or m.group(2) or "").split()])
     if not n:
         print(f"nenhum elemento com a classe '{a.cls}'")
         sys.exit(2)

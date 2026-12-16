@@ -9,7 +9,7 @@ sozinho (os outros ficam ocultos), então não há limite de altura de captura n
 (o diretório do HTML vira <base>). Saída: <pasta>/<prefix>-01.png, -02.png...
 Formatos: feed 4:5 = 1080x1350 · story/reel 9:16 = 1080x1920 · quadrado 1080x1080. --scale 2 gera o dobro de pixels.
 Atenção: fontes do Google precisam de rede; --budget é o tempo (ms) que o Chrome espera carregar fontes e imagens."""
-import argparse, os, re, shutil, subprocess, sys, tempfile
+import argparse, os, re, shutil, site, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
 CHROMES = [os.environ.get("CHROME_PATH"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -53,17 +53,23 @@ def main():
             doc = re.sub(r"(<head[^>]*>)", r"\1" + inj, texto, count=1, flags=re.I) if re.search(r"<head", texto, re.I) else inj + texto
             tmp = os.path.join(perfil, f"s{i}.html"); open(tmp, "w", encoding="utf-8").write(doc)
             png = os.path.join(a.saida, f"{a.prefix}-{i:02d}.png")
-            subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+            if os.path.exists(png):
+                os.remove(png)  # um PNG antigo não pode passar por render novo
+            r = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                             f"--user-data-dir={perfil}/u", f"--force-device-scale-factor={a.scale}",
                             f"--window-size={a.width},{a.height}", f"--virtual-time-budget={a.budget}",
                             f"--screenshot={png}", "file://" + tmp], capture_output=True, timeout=120)
-            if not os.path.exists(png):
-                sys.exit(f"falhou ao renderizar o slide {i}")
+            if r.returncode != 0 or not os.path.exists(png):
+                sys.exit(f"falhou ao renderizar o slide {i} (Chrome saiu com código {r.returncode})")
             feitos.append(png)
     finally:
         shutil.rmtree(perfil, ignore_errors=True)
     try:
-        from PIL import Image
+        try:
+            from PIL import Image
+        except ImportError:
+            sys.path.append(site.getusersitepackages())  # -I esconde o site do usuário
+            from PIL import Image
         for p in feitos:
             im = Image.open(p); w, h = im.size
             ew, eh = round(a.width * a.scale), round(a.height * a.scale)
@@ -72,7 +78,7 @@ def main():
                 if w >= ew and h >= eh:
                     im.crop((0, 0, ew, eh)).save(p)
     except ImportError:
-        print("(Pillow indisponivel neste modo: dimensoes nao conferidas; rode sem -I para conferir)")
+        print("(Pillow indisponivel neste modo: dimensoes nao conferidas; instale com: pip install pillow)")
     print(f"{len(feitos)} PNG(s) em {a.saida}")
 
 
