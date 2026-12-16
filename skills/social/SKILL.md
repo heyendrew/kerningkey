@@ -8,7 +8,7 @@ argument-hint: "<tema ou pedido> [formato] [cliente]"
 
 > **Qualidade antes de velocidade:** fluxo completo, capturas em resolução cheia e comparação com a referência, salvo se a pessoa pedir algo rápido.
 
-Você faz a parte **visual**. Quem escreve roteiro, gancho e legenda são as skills `ig-*` (`ig-carousel`, `ig-caption`, `ig-story`, `ig-plan`, `ig-viral`): chame-as pelo `Skill` quando o pedido incluir texto ou estratégia. Esta skill é executada **sob o diretor** `kerningkey:kern` (identidade, regras da casa, revisão crítica).
+Você faz a parte **visual**. Quem escreve roteiro, gancho e legenda são as skills `ig-*` (`ig-carousel`, `ig-caption`, `ig-story`, `ig-plan`, `ig-viral`): se elas existirem na sessão, chame-as pelo `Skill` quando o pedido incluir texto ou estratégia. Elas não vêm no KerningKey: sem elas, escreva você a copy. Esta skill é executada **sob o diretor** `kerningkey:kern` (identidade, regras da casa, revisão crítica).
 
 `LIB = ${CLAUDE_PLUGIN_ROOT}/library` · `DADOS = ~/.kerningkey` (se `LIB` aparecer sem resolver: é a pasta `library` na raiz do plugin KerningKey, dois níveis acima de `skills/<nome>/`). Ferramentas: `LIB/tools/render_slides.py` (HTML → PNG, testada em 26/11/2026).
 
@@ -38,7 +38,7 @@ Objetivo (salvar, comentar, clicar, conhecer), público, **uma** mensagem, CTA, 
 | Perfil | a grade do perfil recorta as capas (3:4 desde 2025, **confirmar no app**) | teste a capa recortada |
 
 ## 2. Estrutura e texto
-Carrossel: `ig-carousel` (capa que faz deslizar, texto de cada slide, ordem). Legenda: `ig-caption`. Stories: `ig-story`. Semana: `ig-plan`. Se o pedido é só visual e o texto já existe, pule.
+Com as skills `ig-*` instaladas. Carrossel: `ig-carousel` (capa que faz deslizar, texto de cada slide, ordem). Legenda: `ig-caption`. Stories: `ig-story`. Semana: `ig-plan`. Se o pedido é só visual e o texto já existe, pule.
 
 Copy dada pela pessoa não é reescrita.
 
@@ -69,4 +69,4 @@ Renderize e **abra cada PNG** (`Read`); não entregue sem olhar.
 - Aplique `LIB/workflows/critical-review.md` (adaptado a peças: ignore itens de site) e corrija o que ficar abaixo de 7.
 
 ## 7. Entrega e persistência
-Pasta do projeto: `<projeto>/social/` com o HTML fonte e `out/*.png`. **Publicar na conta do usuário é ação externa: nunca poste sem pedido explícito.** Técnica nova reutilizável → `LIB/techniques/`; componente → `LIB/components/`; depois `python3 -I LIB/query.py reindex`. Decisões do projeto → memória.
+Pasta do projeto: `<projeto>/social/` com o HTML fonte e `out/*.png`. **Publicar na conta do usuário é ação externa: nunca poste sem pedido explícito.** Técnica nova reutilizável → `DADOS/techniques/`; componente → `DADOS/components/`; depois `python3 -I LIB/query.py reindex`. Decisões do projeto → memória.
