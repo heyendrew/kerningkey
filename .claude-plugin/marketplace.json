@@ -1,0 +1,12 @@
+{
+  "name": "kerningkey",
+  "owner": { "name": "KerningKey" },
+  "description": "KerningKey: design system para o Claude Code.",
+  "plugins": [
+    {
+      "name": "kerningkey",
+      "source": "./",
+      "description": "Design system para o Claude Code: diretor de criação, identidade por projeto e revisão com critérios medidos."
+    }
+  ]
+}
