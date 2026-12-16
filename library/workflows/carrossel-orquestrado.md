@@ -12,8 +12,8 @@ Orquestrador (chat principal)
 `LIB` é a pasta `library` do plugin e `DADOS` é `~/.kerningkey`. Ao abrir um subagente, passe os dois caminhos **absolutos** no prompt.
 
 ## Papel do orquestrador (não desenha)
-1. **Contexto do cliente em arquivo antes de tudo.** Os subagentes não veem a conversa. Gravar o que a pessoa mandar em `DADOS/identidades/<cliente>/IDENTIDADE.md` (modelo em `LIB/design-systems/_modelo/`), guardando o texto original em `contexto-recebido.md` ao lado. Marcar o que é suposição.
-2. **Pasta do cliente:** `<pasta de projetos>/<cliente>/social/` (das preferências, ou a pasta atual), com `PAINEL.md`: uma linha por peça com nome, etapa, rodada e caminho.
+1. **Contexto do cliente em arquivo antes de tudo.** Os subagentes não veem a conversa. Gravar o que a pessoa mandar em `DADOS/identidades/<cliente>/IDENTIDADE.md` (modelo em `LIB/design-systems/_modelo/`), guardando o texto original em `contexto-recebido.md` ao lado. Marcar o que é suposição. **Se não existe identidade**, defina você antes de abrir o criador (direção em 5 linhas, paleta, tipografia, forma, voz), mostre à pessoa, a menos que ela tenha dito para seguir direto, e grave no mesmo lugar.
+2. **Pasta do cliente:** `<pasta de projetos>/<cliente>/social/` (das preferências, ou a pasta atual), com `PAINEL.md`: uma linha por peça com nome, etapa, rodada e caminho. Atualize a linha a cada passagem de etapa.
 3. **Briefing de cada peça:** `<peça>/01-briefing.md` com objetivo, público, formato e tamanho, número de páginas, copy (colada igual, se veio), referências, entregável e prazo.
 4. **Perguntar de uma vez** o que faltar para a leva inteira. Se a leva pede imagem gerada, dizer quantas, o custo estimado e pedir o sim para gerar e baixar. Subagente não pergunta nada à pessoa: sem o sim, não gera nem baixa.
 5. **Abrir o criador** (`kerningkey:peca-criador`), um por peça, passando caminhos: pasta da peça, identidade, `LIB`, `DADOS`, e o que foi autorizado.

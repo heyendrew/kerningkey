@@ -21,7 +21,7 @@ Origem: `knowledge/unslop/` (Damir Sokolovsky, CC BY 4.0). Passar os grupos *Spa
 - [ ] Abrir em 1440, 1024, 768, 390: sem rolagem horizontal, sem texto cortado, sem sobreposição.
 - [ ] Medir alinhamentos (bordas esquerdas de títulos/textos/botões coincidem; usar `probe-layout.js`).
 - [ ] Conferir escala de espaçamento e tipografia contra os tokens.
-- [ ] Contraste AA (4.5:1 texto normal, 3:1 grande). Há verificador em `~/.claude/plugins/cache/replica-skill/replica-skill/1.0.0/replica-design/contrast.py`.
+- [ ] Contraste AA (4.5:1 texto normal, 3:1 grande).
 - [ ] Foco visível por teclado; alvos de toque ≥ 44 px no mobile (HIG: 44 pt; ~12 px entre elementos com fundo, ~24 px entre os sem fundo).
 - [ ] `prefers-reduced-motion` desliga/reduz as animações.
 - [ ] Sem CLS ao carregar fontes/imagens (dimensões reservadas); LCP é a imagem/título certo.
