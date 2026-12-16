@@ -1,23 +1,26 @@
 # KerningKey
 
-**Uma identidade, todas as peças.** Um design system para o [Claude Code](https://claude.com/claude-code): você pede em português, ele descobre a identidade do projeto, escreve a direção de arte, produz, mede e revisa antes de entregar.
+**English** · [Português](README.pt-BR.md)
 
-*A design system plugin for Claude Code (docs and prompts in Brazilian Portuguese): creative director skill, per-project identity, carousel pipeline with separate creator, approver and reviser agents, and a measuring tool for contrast, margins and orphan words.*
+**One identity, every piece.** A design system plugin for [Claude Code](https://claude.com/claude-code). You ask for a landing page, a carousel or a flyer; it finds the project's identity, writes the art direction, builds the piece, measures it and reviews it before handing it over.
 
-![Carrossel de exemplo renderizado e medido pelo KerningKey](docs/exemplo.png)
+Language models are good at producing a layout and bad at noticing that the caption is unreadable or that one word fell alone on the last line. KerningKey gives Claude Code the rules, and a tool that checks them on the rendered result.
 
-## O que ele faz
+![A slide that fails for small type, low contrast and an orphan word, next to the corrected slide that passes](docs/demo.png)
 
-- **Diretor de criação.** Um comando só, `/kern`, para site, landing page, carrossel, story, material impresso, referência e revisão.
-- **Identidade por projeto.** Os princípios são fixos; cor, fonte e voz são de cada cliente. Ele nunca veste um projeto com a identidade de outro.
-- **Carrossel com aprovação de verdade.** Um agente cria, outro aprova ou reprova com medidas, um terceiro corrige. Até 3 rodadas.
-- **Medidor.** Contraste no pior pixel do fundo, margens, fonte mínima, sobreposição, corte e **palavra órfã**.
-- **Regras de tipografia.** Nenhuma palavra sozinha na linha e, quando couber, título centralizado em losango.
-- **Biblioteca que cresce.** Mande o link de um site e ele estuda, pontua e guarda os princípios para os próximos trabalhos.
+*Both slides were rendered and measured with the tools in this repository.*
 
-## Instalar
+## What it does
 
-Dentro do Claude Code:
+- **Creative director.** One command, `/kern`, for websites, landing pages, carousels, stories, print material, reference studies and design critique.
+- **Per-project identity.** Principles are fixed. Color, type and voice belong to each client, and one project is never dressed in another's identity.
+- **Carousels with a real approval step.** One agent creates, another approves or rejects with measurements, a third one fixes. Up to 3 rounds.
+- **A measuring tool.** Contrast against the worst background pixel under each line, margins, minimum font size, overlapping text, clipping and **orphan words**.
+- **A reference library that grows.** Give it a link and it studies the site, scores it and keeps the principles for your next project.
+
+## Install
+
+Inside Claude Code:
 
 ```
 /plugin marketplace add heyendrew/kerningkey
@@ -27,68 +30,66 @@ Dentro do Claude Code:
 /plugin install kerningkey@kerningkey
 ```
 
-Reinicie a sessão e chame `/kern` (ou `/kerningkey:kern`).
+Restart the session and call `/kern` (or `/kerningkey:kern`).
 
-## Exemplos
+KerningKey was built and has been used in Brazilian Portuguese: skills, agents and tool output are in Portuguese. Translating it is welcome, see [Contributing](#contributing).
 
-```
-/kern landing page para uma clínica de fisioterapia
-```
+## Examples
 
 ```
-/kern carrossel de 7 slides sobre rotina de sono
+/kern landing page for a physiotherapy clinic
 ```
 
 ```
-/kern flyer A5 com sangria para mandar pra gráfica
+/kern 7-slide carousel about sleep routines
 ```
 
 ```
-/kern analise essa referência https://exemplo.com
+/kern A5 flyer with bleed, ready for the print shop
 ```
 
 ```
-/kern critique esta página: https://exemplo.com
+/kern critique this page: https://example.com
 ```
 
-```
-/kern essa tela está com cara de feita por IA
-```
+## Try the checker on its own
 
-## Deixar com o seu jeito
-
-O KerningKey não traz gosto nem ferramenta de ninguém embutidos. Copie o modelo [`PREFERENCIAS.md`](library/design-systems/_modelo/PREFERENCIAS.md) para `~/.kerningkey/preferencias.md` e diga ali qual gerador de imagem você usa, seus ícones, o que você ama e o que você proíbe. Ou peça: `/kern vamos preencher minhas preferências`.
-
-Tudo o que é seu fica em `~/.kerningkey/` (preferências, identidades dos clientes, referências estudadas). Atualizar o plugin não mexe nessa pasta.
-
-## O que vem dentro
-
-| Pasta | Conteúdo |
-|---|---|
-| `skills/` | O diretor `kern`, `social`, `material`, `referencia` e 13 skills de apoio (frontend, cor, tokens, UX writing, shaders, acabamento de UI…) |
-| `agents/` | Criador, aprovador e revisor de peças, pesquisador, analista de animação e auditor de UI |
-| `library/` | Princípios, workflows, critérios de aprovação, técnicas, ferramentas e conhecimento de GSAP, motion e UI |
-
-## Requisitos
-
-- Claude Code
-- Python 3 (ferramentas e índice da biblioteca)
-- Google Chrome, para renderizar e medir as peças (testado no macOS; em outro sistema, aponte `CHROME_PATH`)
-
-## Usar as ferramentas sozinhas
-
-HTML para PNG, um arquivo por slide:
+No Claude needed. Render an HTML file to PNG, one file per slide:
 
 ```bash
 python3 library/tools/render_slides.py library/tools/exemplos/slides-base.html out --width 1080 --height 1350
 ```
 
-Medir contraste, margens e palavra órfã:
+Measure contrast, margins and orphan words. Exits with code 1 if anything fails:
 
 ```bash
 python3 library/tools/medir_slides.py library/tools/exemplos/slides-base.html --width 1080 --height 1350
 ```
 
-## Licença e créditos
+## Make it yours
 
-O trabalho próprio é [MIT](LICENSE). O KerningKey também reúne skills e conhecimento de gente muito boa, cada um com a sua licença: veja [THIRD_PARTY.md](THIRD_PARTY.md).
+KerningKey ships without anyone's taste or tools baked in. Copy [`PREFERENCIAS.md`](library/design-systems/_modelo/PREFERENCIAS.md) to `~/.kerningkey/preferencias.md` and say which image generator you use, which icons, what you love and what you ban.
+
+Everything that is yours lives in `~/.kerningkey/` (preferences, client identities, studied references). Updating the plugin does not touch that folder.
+
+## What's inside
+
+| Folder | Contents |
+|---|---|
+| `skills/` | The `kern` director, `social`, `material` (print), `referencia` (reference studies) and 13 supporting skills (frontend, color, tokens, UX writing, shaders, UI polish and more) |
+| `agents/` | Piece creator, approver and reviser, researcher, animation analyst and UI auditor |
+| `library/` | Principles, workflows, approval criteria, techniques, tools and knowledge on GSAP, motion and UI |
+
+## Requirements
+
+- Claude Code
+- Python 3, plus [Pillow](https://pypi.org/project/pillow/) for the checker
+- Google Chrome, to render and measure (tested on macOS; on other systems, set `CHROME_PATH`)
+
+## Contributing
+
+Issues and pull requests are welcome, in English or Portuguese. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or the [good first issues](https://github.com/heyendrew/kerningkey/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
+## License and credits
+
+KerningKey's own work is [MIT](LICENSE). It also bundles skills and knowledge by other people, each under its author's license: see [THIRD_PARTY.md](THIRD_PARTY.md).
