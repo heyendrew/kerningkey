@@ -1,6 +1,6 @@
 # Identidade: <PROJETO>
 
-Copiar para `design-systems/<projeto>/IDENTIDADE.md`. Só identidade e preferências **deste** projeto; princípios gerais ficam em `../PRINCIPIOS.md`. Nunca copiar tokens de outro projeto sem decisão explícita.
+Copiar para `~/.kerningkey/identidades/<projeto>/IDENTIDADE.md`. Só identidade e preferências **deste** projeto; princípios gerais ficam em `../PRINCIPIOS.md`. Nunca copiar tokens de outro projeto sem decisão explícita.
 
 ## 1. Quem é
 Projeto, dono, público, objetivo da marca, setor (e normas do setor, se houver), canais.
