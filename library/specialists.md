@@ -36,6 +36,7 @@ Escolha 2 a 5 itens pela situação, leia de verdade e diga na conversa quais le
 ## Elementor e WordPress
 | Quando | Ler |
 |---|---|
+| **Qualquer trabalho no Elementor (carregar primeiro)** | skill `kerningkey:elementor` (DOM enxuto, caixa de ícone/imagem, CSS no elemento) |
 | Decidir se um efeito cabe no Elementor | `implementation-guides/elementor/effect-classification.md` |
 | Gerar a página | `implementation-guides/elementor/build-pipeline.md` |
 | GSAP dentro do Elementor | `implementation-guides/elementor/gsap-in-elementor.md` |
