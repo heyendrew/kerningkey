@@ -86,7 +86,7 @@ Everything that is yours lives in `~/.kerningkey/` (preferences, client identiti
 
 | Folder | Contents |
 |---|---|
-| `skills/` | The `kern` director, `social`, `material` (print), `referencia` (reference studies) and 13 supporting skills (frontend, color, tokens, UX writing, shaders, UI polish and more) |
+| `skills/` | The `kern` director, `social`, `material` (print), `referencia` (reference studies) and 14 supporting skills (Elementor, frontend, color, tokens, UX writing, shaders, UI polish and more) |
 | `agents/` | Piece creator, approver and reviser, researcher, animation analyst and UI auditor |
 | `library/` | Principles, workflows, approval criteria, techniques, tools and knowledge on GSAP, motion and UI |
 

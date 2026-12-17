@@ -82,7 +82,7 @@ Tudo o que é seu fica em `~/.kerningkey/` (preferências, identidades dos clien
 
 | Pasta | Conteúdo |
 |---|---|
-| `skills/` | O diretor `kern`, `social`, `material`, `referencia` e 13 skills de apoio (frontend, cor, tokens, UX writing, shaders, acabamento de UI…) |
+| `skills/` | O diretor `kern`, `social`, `material`, `referencia` e 14 skills de apoio (Elementor, frontend, cor, tokens, UX writing, shaders, acabamento de UI…) |
 | `agents/` | Criador, aprovador e revisor de peças, pesquisador, analista de animação e auditor de UI |
 | `library/` | Princípios, workflows, critérios de aprovação, técnicas, ferramentas e conhecimento de GSAP, motion e UI |
 
