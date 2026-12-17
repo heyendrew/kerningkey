@@ -7,7 +7,7 @@ Antes de prometer um efeito, classifique e escolha a solução mais leve. **Avis
 | Classe | Significa | Custo típico |
 |---|---|---|
 | **Nativa** | Só controles do Elementor (Motion Effects, Sticky, widgets, containers). | 0 KB extra |
-| **Elementor + CSS** | Nativo + CSS em Custom CSS do elemento / da página (`page_settings.custom_css`). | 0 KB de JS |
+| **Elementor + CSS** | Nativo + CSS no CSS personalizado do próprio widget ou contêiner (`settings.custom_css`, com `selector`). | 0 KB de JS |
 | **Elementor + JS** | Nativo + CSS + script leve (IntersectionObserver, toggle de classe). | < 2 KB |
 | **Elementor + biblioteca** | GSAP/ScrollTrigger, Lenis, Lottie, Swiper (extra). | 10–60 KB |
 | **Personalizada** | WebGL/Three.js, canvas, lógica complexa, iframe/embed próprio. | alto; evitar |
@@ -56,4 +56,4 @@ Antes de prometer um efeito, classifique e escolha a solução mais leve. **Avis
 - Conteúdo nunca depende de animação para existir no DOM; foco visível mantido; sem autoplay com som; nada piscando.
 
 ## Manutenção
-- Prefixo de classes do projeto (`hey-`), tokens em `:root`, CSS de página em um só lugar, JS em um snippet nomeado e comentado, com a lista de páginas onde carrega.
+- Prefixo de classes do projeto (`hey-`), tokens na Kit, CSS personalizado no próprio widget ou contêiner, JS em um snippet nomeado e comentado, com a lista de páginas onde carrega.

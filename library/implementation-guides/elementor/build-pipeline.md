@@ -2,6 +2,9 @@
 
 Padrão para páginas novas em WordPress + Elementor **quando há SSH + WP-CLI**. Sem SSH, edita-se pelo wp-admin no navegador.
 
+## Antes de tudo
+As regras de montagem estão na skill `kerningkey:elementor` e valem aqui: caixa de imagem / caixa de ícone no lugar de 3 widgets, sem contêiner sobrando, **CSS personalizado no próprio widget ou contêiner** (página vazia).
+
 ## Ideia
 Em vez de arrastar widgets, um script Python **gera o JSON `_elementor_data`**. A página inteira fica versionável, reprodutível e parametrizável (cores, textos, imagens).
 
@@ -9,22 +12,24 @@ Em vez de arrastar widgets, um script Python **gera o JSON `_elementor_data`**. 
 ```python
 def rid():            # id de 7 hex aleatório (seed fixo para build reprodutível)
 def sz(v, u="px"):    # {"unit":u,"size":v,"sizes":[]}
-def cont(children, cls="", direction="column", boxed=False, **kw)   # container flexbox (elType "container")
-def w(widgetType, cls="", **settings)                                # widget genérico; classe via _css_classes
+def cont(children, cls="", direction="column", boxed=False, css="", **kw)   # container (elType "container"); css -> settings.custom_css
+def w(widgetType, cls="", css="", **settings)                                # widget genérico; css -> settings.custom_css (com `selector`)
+def icon_box(title, text, icon=None, tag="h3", css="")               # icon-box; icon=None -> selected_icon {"value":"","library":""}
+def image_box(img, title, text, tag="h3", css="")                    # image-box
 def T(prefix="", fam="DM Sans", wt="400")                            # typography custom
 def head(text, tag="h2", cls="", align="left")                       # widget heading
 def txt(html, cls="")  def btn(text, url, cls="", icon="arrow")      # text-editor, button
 def ilist(items, ...)  def image(name, ...)                          # icon-list, image
 def sec(children, cls, **kw)                                         # container "hey-sec" boxed
 ```
-Container: `content_width: boxed|full`, `flex_direction`, `boxed_width`, `css_classes`. Widgets usados: `heading` (`title`, `header_size`), `text-editor` (`editor`), `button` (`text`, `link`, `selected_icon`, `icon_align`), `icon-list`, `image`, `html` (componentes custom, JS, JSON-LD).
+Container: `content_width: boxed|full`, `flex_direction`, `boxed_width`, `css_classes`. Widgets usados: `icon-box` e `image-box` (`title_text`, `description_text`, `title_size`; padrão para título + subtítulo), `heading` (`title`, `header_size`; só título sozinho), `text-editor` (`editor`; só texto longo), `button` (`text`, `link`, `selected_icon`, `icon_align`), `icon-list`, `image`, `html` (componentes custom, JS, JSON-LD).
 
 ## Estrutura da saída
 ```python
 json.dump({"data": landing, "page_settings": {"background_background": "classic",
-           "background_color": "#FBF8F2", "custom_css": CSS}}, open("out/landing.json","w"), ensure_ascii=False)
+           "background_color": "#FBF8F2"}}, open("out/landing.json","w"), ensure_ascii=False)
 ```
-- **CSS de página** em `page_settings.custom_css` (uma string): tokens em `:root`, sistema de seção (`.hey-sec`, `.hey-sec>.e-con-inner{max-width:1140px}`), tipografia, botões, componentes, `@media`, `prefers-reduced-motion`.
+- **CSS personalizado no elemento**: `settings.custom_css` do widget ou do contêiner, com `selector` (inclui o `@media` e o `prefers-reduced-motion` dele). Regra comum aos filhos de uma seção vai no contêiner da seção. `page_settings.custom_css` fica vazio; cor, fonte e botão do site vão na Kit.
 - **Componentes especiais** como widget `html` (HTML + SVG inline + `<script>` leve). Tracking e schema (`application/ld+json`) também.
 - Seletor de especificidade: o tema do site pode sobrescrever (ex.: `button:hover` quadrado); use `body.elementor-page` como prefixo e `!important` só onde o tema insistir (ex.: `border-radius:999px!important` nos estados do botão).
 
@@ -44,7 +49,8 @@ O Elementor importa `.json` de template (`{"version":"0.4","title":..., "type":"
 ## Checklist por seção
 - [ ] Container externo `full` + interno `boxed` (largura de container do projeto).
 - [ ] Padding da escala (não números soltos); mobile revisado.
-- [ ] Classes com prefixo do projeto; sem estilo inline por widget quando dá para fazer por classe.
+- [ ] Título + subtítulo (com ou sem ícone/imagem) em um widget só; nenhum contêiner com um filho só, Espaçador ou contêiner vazio.
+- [ ] CSS personalizado no próprio widget ou contêiner; CSS da página vazio.
 - [ ] Imagens com `alt`, dimensões e WebP; hero com `fetchpriority` quando for a imagem LCP.
 - [ ] Efeito classificado (`effect-classification.md`) e dentro do orçamento (`../performance/animation-budget.md`).
 - [ ] Testado em 1440 / 1024 / 768 / 390.

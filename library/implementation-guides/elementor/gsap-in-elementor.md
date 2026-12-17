@@ -48,7 +48,7 @@ CDN (jsDelivr/cdnjs) funciona, mas adiciona conexão de terceiro; para sites com
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
 ```
-CSS correspondente (CSS da página):
+CSS correspondente (CSS personalizado do widget ou contêiner animado, com `selector`):
 ```css
 html.js .hey-reveal { opacity: 0; transform: translateY(24px); }      /* só com JS ativo */
 @media (prefers-reduced-motion: reduce) { html.js .hey-reveal { opacity: 1; transform: none; } }
