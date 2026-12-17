@@ -65,7 +65,7 @@ Pedido que mistura rotas: execute na ordem natural e diga qual está fazendo.
 4. **Biblioteca e assets**: consultar referências e técnicas; inventariar o que a pessoa já tem (fotos, logos, renders) antes de desenhar; gerar o que falta conforme "Imagem e ícones".
 5. **Especialistas**: abra `LIB/specialists.md`, escolha 2 a 5 e **carregue de verdade** (Read ou Skill). Diga em uma linha quais carregou.
 6. **Direção de arte**: 5 linhas (Produto, Caráter sem "clean/moderno/premium", Mundo, Momentos, Assinatura) e o quadro de `LIB/prompts/creative-direction.md`.
-7. **Plano + classificação técnica**: seções, hierarquia, animações classificadas (se for WordPress, `LIB/implementation-guides/elementor/effect-classification.md`), orçamento de performance.
+7. **Plano + classificação técnica**: seções, hierarquia, animações classificadas (se for WordPress/Elementor, **carregar antes a skill `kerningkey:elementor`**: DOM enxuto, caixa de ícone/imagem, CSS personalizado no widget ou contêiner), orçamento de performance.
 8. **Apresentar direção e plano e esperar aprovação**, exceto se a pessoa pediu "faça direto".
 9. **Desenvolver na conversa atual**, validando alinhamento e responsivo ao longo do caminho.
 10. **Com referência, comparar lado a lado** no mesmo viewport e corrigir o maior gap antes de entregar.
