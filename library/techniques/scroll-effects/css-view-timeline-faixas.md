@@ -1,7 +1,7 @@
 # Técnica: faixas e palavras gigantes com CSS `animation-timeline: view()`
 
 **Status**: **implementada e testada** em `tests/proto-human/` (progresso do `view()` varia de 0,48 a 1,00 ao rolar; reduced-motion ok). Ideia do estudo do Human Academy (ficha `black-humanacademy-inscricoes`).
-**Classe**: Elementor + CSS (HTML widget ou CSS da página). **Sem JS.**
+**Classe**: Elementor + CSS (HTML widget ou CSS personalizado do contêiner). **Sem JS.**
 
 ## Quando usar
 Texto grande de fundo ou listas de palavras que devem se mover conforme a seção atravessa a tela. Ótimo para PSI: só `transform`, sem JS.
