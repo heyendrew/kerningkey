@@ -11,6 +11,7 @@ AVISO: margem esquerda diferente entre slides, espaçamento fora de múltiplos d
 Sai com código 0 se não houver falha, 1 se houver, 2 se não conseguiu medir.
 Precisa de Pillow. Não mede o que é texto dentro de imagem."""
 import argparse, base64, json, os, re, shutil, site, subprocess, sys, tempfile
+from pathlib import Path
 
 try:
     from PIL import Image
@@ -24,6 +25,9 @@ except ImportError:
 
 CHROMES = [os.environ.get("CHROME_PATH"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
            "/usr/bin/google-chrome", "/usr/bin/chromium"]
+for pasta in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+    if os.environ.get(pasta):
+        CHROMES.append(os.path.join(os.environ[pasta], "Google", "Chrome", "Application", "chrome.exe"))
 FOLGA = 200  # a janela é mais alta que o slide para a captura nunca cortar
 
 COLETA = r"""
@@ -121,7 +125,7 @@ def main():
         print("Chrome não encontrado (defina CHROME_PATH).")
         sys.exit(2)
     src = os.path.abspath(a.html)
-    base = "file://" + os.path.dirname(src) + "/"
+    base = Path(src).parent.as_uri().rstrip("/") + "/"
     texto = open(src, encoding="utf-8").read()
     n = len([1 for m in re.finditer(r'''<[a-zA-Z][^>]*?\sclass=(?:"([^"]*)"|'([^']*)')''', texto) if a.cls in (m.group(1) or m.group(2) or "").split()])
     if not n:
@@ -144,9 +148,9 @@ def main():
             coleta = "<script>" + sonda + "</script>" + COLETA.replace("__CLS__", a.cls).replace("__I__", str(i)).replace("__TITULO__", str(round(56 * k)))
             open(p1, "w", encoding="utf-8").write(montar(texto, base, a.cls, i, coleta))
             open(p2, "w", encoding="utf-8").write(montar(texto, base, a.cls, i, SEM_TEXTO))
-            dom = subprocess.run(comum + ["--dump-dom", "file://" + p1], capture_output=True, text=True, timeout=120).stdout
+            dom = subprocess.run(comum + ["--dump-dom", Path(p1).as_uri()], capture_output=True, text=True, timeout=120).stdout
             m = re.search(r'<pre id="__med"[^>]*>([A-Za-z0-9+/=]+)</pre>', dom)
-            subprocess.run(comum + [f"--screenshot={png}", "file://" + p2], capture_output=True, timeout=120)
+            subprocess.run(comum + [f"--screenshot={png}", Path(p2).as_uri()], capture_output=True, timeout=120)
             if not m or not os.path.exists(png):
                 print(f"não consegui medir o slide {i + 1}")
                 sys.exit(2)
