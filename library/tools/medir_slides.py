@@ -7,7 +7,7 @@ Para cada slide: (1) o Chrome headless devolve as linhas de texto com cor, taman
 texto invisível; (3) o contraste é calculado contra o PIOR pixel do fundo sob cada linha.
 FALHA (reprova): palavra órfã (linha de uma palavra; exceto título com 3 linhas ou mais), contraste, fonte < 28 px (em 1080 de largura), margem, texto fora do slide, textos sobrepostos,
 fonte que não carregou, cor de texto não medível (gradiente ou transparente).
-AVISO: margem esquerda diferente entre slides, espaçamento fora de múltiplos de 4, elementos marcados data-decorativo.
+AVISO: parágrafos com média acima de 75 caracteres por linha, margem esquerda diferente entre slides, espaçamento fora de múltiplos de 4, elementos marcados data-decorativo.
 Sai com código 0 se não houver falha, 1 se houver, 2 se não conseguiu medir.
 Precisa de Pillow. Não mede o que é texto dentro de imagem."""
 import argparse, base64, json, os, re, shutil, site, subprocess, sys, tempfile
@@ -60,8 +60,9 @@ addEventListener("load", async function(){
         foraDe4.push((e.className && e.className.baseVal === undefined ? "." + e.className.split(" ")[0] : e.tagName.toLowerCase()) + " " + prop + "=" + Math.round(v*10)/10);
     }
   }
+  var largos = [];
   var out = {largura:R.width, altura:R.height, ox:R.left, oy:R.top, linhas:linhas, decorativos:decor, fontes:fontes,
-             fundos:Object.keys(fundos), foraDe4:[...new Set(foraDe4)], orfas:acharOrfas(s, __TITULO__)};
+             fundos:Object.keys(fundos), foraDe4:[...new Set(foraDe4)], orfas:acharOrfas(s, __TITULO__, largos), largos:largos};
   var pre = document.createElement("pre"); pre.id = "__med"; pre.hidden = true;
   pre.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(out)))); document.body.appendChild(pre);
 });
@@ -199,6 +200,8 @@ def main():
                         falhas.append(f"textos sobrepostos: “{p['texto']}” e “{q['texto']}”")
             for o in d["orfas"]:
                 falhas.append(f"palavra sozinha na linha {o['linha']} de {o['linhas']}: “{o['palavra']}” em “{o['texto']}”")
+            for paragrafo in d["largos"]:
+                avisos.append(f"parágrafo largo: {paragrafo['media']:.1f} caracteres por linha em média (máximo recomendado 75): “{paragrafo['texto']}”")
             for fam, ok in d["fontes"].items():
                 if not ok:
                     falhas.append(f"fonte não carregou: {fam}")
