@@ -10,10 +10,14 @@ sozinho (os outros ficam ocultos), então não há limite de altura de captura n
 Formatos: feed 4:5 = 1080x1350 · story/reel 9:16 = 1080x1920 · quadrado 1080x1080. --scale 2 gera o dobro de pixels.
 Atenção: fontes do Google precisam de rede; --budget é o tempo (ms) que o Chrome espera carregar fontes e imagens."""
 import argparse, os, re, shutil, site, subprocess, sys, tempfile
+from pathlib import Path
 from html.parser import HTMLParser
 
 CHROMES = [os.environ.get("CHROME_PATH"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
            "/usr/bin/google-chrome", "/usr/bin/chromium"]
+for pasta in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+    if os.environ.get(pasta):
+        CHROMES.append(os.path.join(os.environ[pasta], "Google", "Chrome", "Application", "chrome.exe"))
 
 
 class Contador(HTMLParser):
@@ -36,7 +40,7 @@ def main():
     chrome = next((c for c in CHROMES if c and os.path.exists(c)), None)
     if not chrome:
         sys.exit("Chrome não encontrado (defina CHROME_PATH).")
-    src = os.path.abspath(a.html); base = "file://" + os.path.dirname(src) + "/"
+    src = os.path.abspath(a.html); base = Path(src).parent.as_uri().rstrip("/") + "/"
     texto = open(src, encoding="utf-8").read()
     n = a.count
     if not n:
@@ -58,7 +62,7 @@ def main():
             r = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                             f"--user-data-dir={perfil}/u", f"--force-device-scale-factor={a.scale}",
                             f"--window-size={a.width},{a.height}", f"--virtual-time-budget={a.budget}",
-                            f"--screenshot={png}", "file://" + tmp], capture_output=True, timeout=120)
+                            f"--screenshot={png}", Path(tmp).as_uri()], capture_output=True, timeout=120)
             if r.returncode != 0 or not os.path.exists(png):
                 sys.exit(f"falhou ao renderizar o slide {i} (Chrome saiu com código {r.returncode})")
             feitos.append(png)
