@@ -2,7 +2,7 @@
 // Uso em site: executar o arquivo inteiro na página (javascript_tool ou console), em 1440 e em 390; devolve a lista.
 // Uso em peça: tools/medir_slides.py injeta este arquivo e chama acharOrfas(slide, tamanhoDeTitulo).
 // Exceção: título (h1 a h4 ou fonte >= tamanhoDeTitulo) com 3 linhas ou mais.
-function acharOrfas(raiz, tamanhoDeTitulo) {
+function acharOrfas(raiz, tamanhoDeTitulo, paragrafosLargos) {
   tamanhoDeTitulo = tamanhoDeTitulo || 32;
   function bloco(el) {
     while (el.parentElement && el !== raiz) {
@@ -42,6 +42,11 @@ function acharOrfas(raiz, tamanhoDeTitulo) {
     });
     if (linhas.length < 2) return;
     var titulo = !!b.closest("h1,h2,h3,h4") || parseFloat(getComputedStyle(b).fontSize) >= tamanhoDeTitulo;
+    if (paragrafosLargos && !titulo && b.matches("p") && !b.closest('[role="heading"]')) {
+      var total = linhas.reduce(function (soma, l) { return soma + Array.from(l.texto.join(" ")).length; }, 0);
+      var media = total / linhas.length;
+      if (media > 75) paragrafosLargos.push({ media: media, texto: b.innerText.replace(/\s+/g, " ").trim().slice(0, 60) });
+    }
     if (titulo && linhas.length >= 3) return;
     linhas.forEach(function (l, i) {
       if (l.qtd === 1) achados.push({ palavra: l.texto.join(" "), linha: i + 1, linhas: linhas.length,
