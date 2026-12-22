@@ -61,6 +61,10 @@ Reinicie a sessão e chame `/kern` (ou `/kerningkey:kern`).
 ```
 
 ```
+/kern símbolo de logo para uma cafeteria, em SVG
+```
+
+```
 /kern analise essa referência https://exemplo.com
 ```
 
@@ -82,7 +86,7 @@ Tudo o que é seu fica em `~/.kerningkey/` (preferências, identidades dos clien
 
 | Pasta | Conteúdo |
 |---|---|
-| `skills/` | O diretor `kern`, `social`, `material`, `referencia` e 14 skills de apoio (Elementor, frontend, cor, tokens, UX writing, shaders, acabamento de UI…) |
+| `skills/` | O diretor `kern`, `social`, `material`, `referencia` e 15 skills de apoio (vetor, Elementor, frontend, cor, tokens, UX writing, shaders, acabamento de UI…) |
 | `agents/` | Criador, aprovador e revisor de peças, pesquisador, analista de animação e auditor de UI |
 | `library/` | Princípios, workflows, critérios de aprovação, técnicas, ferramentas e conhecimento de GSAP, motion e UI |
 
@@ -91,6 +95,7 @@ Tudo o que é seu fica em `~/.kerningkey/` (preferências, identidades dos clien
 - Claude Code
 - Python 3 (ferramentas e índice da biblioteca) e [Pillow](https://pypi.org/project/pillow/) para o medidor
 - Google Chrome, para renderizar e medir as peças (testado no macOS; em outro sistema, aponte `CHROME_PATH`)
+- Opcional, para vetor: vtracer, svgo e resvg ([instalação](skills/vetor/SKILL.md))
 
 ## Usar as ferramentas sozinhas
 

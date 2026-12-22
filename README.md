@@ -62,6 +62,10 @@ KerningKey was built and has been used in Brazilian Portuguese: skills, agents a
 /kern critique this page: https://example.com
 ```
 
+```
+/kern logo symbol for a coffee shop, as SVG
+```
+
 ## Try the checker on its own
 
 No Claude needed. Render an HTML file to PNG, one file per slide:
@@ -86,7 +90,7 @@ Everything that is yours lives in `~/.kerningkey/` (preferences, client identiti
 
 | Folder | Contents |
 |---|---|
-| `skills/` | The `kern` director, `social`, `material` (print), `referencia` (reference studies) and 14 supporting skills (Elementor, frontend, color, tokens, UX writing, shaders, UI polish and more) |
+| `skills/` | The `kern` director, `social`, `material` (print), `referencia` (reference studies) and 15 supporting skills (vector, Elementor, frontend, color, tokens, UX writing, shaders, UI polish and more) |
 | `agents/` | Piece creator, approver and reviser, researcher, animation analyst and UI auditor |
 | `library/` | Principles, workflows, approval criteria, techniques, tools and knowledge on GSAP, motion and UI |
 
@@ -95,6 +99,7 @@ Everything that is yours lives in `~/.kerningkey/` (preferences, client identiti
 - Claude Code
 - Python 3, plus [Pillow](https://pypi.org/project/pillow/) for the checker
 - Google Chrome, to render and measure (tested on macOS; on other systems, set `CHROME_PATH`)
+- Optional, for vector work: vtracer, svgo and resvg ([setup](skills/vetor/SKILL.md))
 
 ## Contributing
 
