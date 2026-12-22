@@ -15,5 +15,8 @@ O KerningKey não depende de um gerador específico. A escolha é de quem usa, e
 - Confira a licença de uso comercial.
 - Nada de rosto de pessoa real, marca ou personagem de terceiros.
 
+## Vetor
+Logo, ícone autoral, ilustração vetorial e fonte: skill `kerningkey:vetor`.
+
 ## Ícones
 Um conjunto, um tamanho e um traço por peça. Sem emoji como ícone.
