@@ -47,6 +47,7 @@ Escolha 2 a 5 itens pela situação, leia de verdade e diga na conversa quais le
 |---|---|
 | Peça estática, criativo, post | `workflows/static-design.md` + skills `kerningkey:social` e `kerningkey:material` |
 | Imagem gerada por IA | `implementation-guides/imagens.md` |
+| **Qualquer vetor: ícone, logo, símbolo, ilustração, fonte (carregar primeiro)** | skill `kerningkey:vetor` |
 | Vídeo, motion graphics | `workflows/video-creation.md` |
 | Carrossel | `workflows/carrossel-orquestrado.md` |
 
