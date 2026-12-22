@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "kerningkey",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Design system para o Claude Code: diretor de criação, identidade por projeto, carrosséis com criador, aprovador e revisor, medidor de contraste, espaçamento e palavra órfã.",
   "author": { "name": "KerningKey" },
   "license": "MIT",
-  "keywords": ["design", "design-system", "carrossel", "landing-page", "tipografia", "claude-code"]
+  "keywords": ["design", "design-system", "carrossel", "landing-page", "tipografia", "svg", "logo", "claude-code"]
 }
